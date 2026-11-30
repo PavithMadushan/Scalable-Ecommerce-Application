@@ -1,5 +1,6 @@
 ﻿using Ordering.Application.DTOs;
 using Ordering.Application.Orders.CreateOrder;
+using Ordering.Application.Orders.UpdateOrder;
 using Ordering.Core.Entities;
 
 namespace Ordering.Application.Mapper
@@ -31,6 +32,24 @@ namespace Ordering.Application.Mapper
                 Cvv = command.Cvv,
                 PaymentMethod = command.PaymentMethod
             };
+        }
+
+        public static void ApplyUpdate(this Order orderToUpdate, UpdateOrderCommand request)
+        {
+            orderToUpdate.UserName = request.UserName;
+            orderToUpdate.TotalPrice = request.TotalPrice;
+            orderToUpdate.FirstName = request.FirstName;
+            orderToUpdate.LastName = request.LastName;
+            orderToUpdate.EmailAddress = request.EmailAddress;
+            orderToUpdate.AddressLine = request.AddressLine;
+            orderToUpdate.Country = request.Country;
+            orderToUpdate.State = request.State;
+            orderToUpdate.ZipCode = request.ZipCode;
+            orderToUpdate.CardName = request.CardName;
+            orderToUpdate.CardNumber = request.CardNumber;
+            orderToUpdate.Expiration = request.Expiration;
+            orderToUpdate.Cvv = request.Cvv;
+            orderToUpdate.PaymentMethod = request.PaymentMethod;
         }
 
     }

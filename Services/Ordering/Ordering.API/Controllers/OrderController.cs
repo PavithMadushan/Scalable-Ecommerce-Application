@@ -4,6 +4,7 @@ using Ordering.Application.Orders.CreateOrder;
 using Ordering.Application.Orders.DeleteOrder;
 using Ordering.Application.Orders.GetOrders;
 using Ordering.Application.Orders.UpdateOrder;
+using Ordering.Application.Mapper;
 
 namespace Ordering.API.Controllers
 {
@@ -58,9 +59,9 @@ namespace Ordering.API.Controllers
          [FromBody] OrderDto dto,
          CancellationToken cancellationToken)
         {
-            var command = dto.ToCommand;
+            var command = dto.ToCommand();
             await _updateOrderHandler.Handle(command, cancellationToken);
-            _logger.LogInformation("Order updated with Id {OrderId}", dto.Id); 
+            _logger.LogInformation("Order updated with Id {OrderId}", dto.Id);
             return NoContent();
         }
 
@@ -68,14 +69,13 @@ namespace Ordering.API.Controllers
         public async Task<IActionResult> DeleteOrder(
             int id,
             CancellationToken cancellationToken)
-            {
+        {
             var command = new DeleteOrderCommand(id);
 
-            await _deleteOrderHandler.Handle(command, cancellationToken); 
-            _logger.LogInformation("Order deleted with Id {OrderId}", id); 
+            await _deleteOrderHandler.Handle(command, cancellationToken);
+            _logger.LogInformation("Order deleted with Id {OrderId}", id);
             return NoContent();
         }
-
 
     }
 }
